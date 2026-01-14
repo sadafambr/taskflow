@@ -1,0 +1,102 @@
+'use client';
+
+import { useState } from 'react';
+import { useRouter } from 'next/navigation';
+import Link from 'next/link';
+import { useAuthStore } from '@/store/authStore';
+import { auth } from '@/lib/api';
+import Button from '@/components/ui/Button';
+import Input from '@/components/ui/Input';
+import Card from '@/components/ui/Card';
+
+import styles from '@/styles/auth.module.css';
+
+export default function LoginPage() {
+    const router = useRouter();
+    // ... hooks
+    const login = useAuthStore((state) => state.login);
+    const [loading, setLoading] = useState(false);
+    const [error, setError] = useState('');
+    const [formData, setFormData] = useState({
+        email: '',
+        password: '',
+    });
+
+    const handleSubmit = async (e: React.FormEvent) => {
+        // ... submit logic (unchanged)
+        e.preventDefault();
+        setLoading(true);
+        setError('');
+
+        try {
+            const { access_token } = await auth.login(formData);
+
+            // Set token in localStorage immediately so the interceptor can use it for getMe()
+            localStorage.setItem('token', access_token);
+
+            const user = await auth.getMe();
+
+            document.cookie = `token=${access_token}; path=/; max-age=604800; SameSite=Lax`;
+            login(access_token, user);
+
+            router.push('/dashboard');
+        } catch (err: any) {
+            setError('Invalid email or password');
+            console.error(err);
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    return (
+        <div className={styles.authContainer}>
+            <div className={styles.authCard}>
+                <div className="text-center mb-12">
+                    <h1 className={styles.authTitle}>
+                        Welcome Back
+                    </h1>
+                    <p className={styles.authSubtitle}>Sign in to your TaskFlow account</p>
+                </div>
+
+                <form onSubmit={handleSubmit} className="space-y-8">
+                    <Input
+                        label="Email"
+                        type="email"
+                        value={formData.email}
+                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                        required
+                        placeholder="you@example.com"
+                        className="bg-[var(--bg-main)] border-[var(--border-subtle)] focus:border-[var(--primary)]"
+                    />
+
+                    <Input
+                        label="Password"
+                        type="password"
+                        value={formData.password}
+                        onChange={(e) => setFormData({ ...formData, password: e.target.value })}
+                        required
+                        placeholder="••••••••"
+                        className="bg-[var(--bg-main)] border-[var(--border-subtle)] focus:border-[var(--primary)]"
+                    />
+
+                    {error && (
+                        <div className="p-3 rounded-md bg-[var(--danger)]/10 border border-[var(--danger)]/20 text-[var(--danger)] text-sm text-center">
+                            {error}
+                        </div>
+                    )}
+
+                    <Button type="submit" className="w-full shadow-[0_0_20px_var(--primary-dim)] hover:shadow-[0_0_25px_var(--primary-glow)] transition-all" loading={loading} variant="primary">
+                        Sign In
+                    </Button>
+
+                    <p className="text-center text-sm text-[var(--text-secondary)] mt-6">
+                        Don&apos;t have an account?{' '}
+                        <Link href="/signup" className="text-[var(--primary-light)] hover:text-white font-medium transition-colors">
+                            Sign up
+                        </Link>
+                    </p>
+                </form>
+            </div>
+        </div>
+    );
+}

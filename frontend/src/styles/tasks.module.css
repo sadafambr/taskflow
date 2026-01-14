@@ -1,0 +1,65 @@
+.tasksGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+/* empty state should feel calm, not broken */
+.emptyState {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 5rem 2rem;
+    color: var(--text-secondary);
+}
+
+.emptyState h3 {
+    font-family: 'Atkinson Hyperlegible', sans-serif;
+    font-size: 1.4rem;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.75rem;
+    color: var(--text-primary);
+}
+
+.emptyState p {
+    max-width: 420px;
+    margin: 0 auto;
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+/* floating create button */
+
+.createButton {
+    position: fixed;
+    bottom: 2.25rem;
+    right: 2.25rem;
+    width: 64px;
+    height: 64px;
+    border-radius: var(--radius-full);
+    background: linear-gradient(135deg,
+            var(--primary),
+            var(--primary-strong));
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow:
+        0 20px 40px -15px var(--primary-glow),
+        0 10px 20px -10px rgba(0, 0, 0, 0.7);
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+    z-index: 50;
+}
+
+.createButton:hover {
+    transform: translateY(-4px) scale(1.05);
+    box-shadow:
+        0 25px 50px -20px var(--primary-glow),
+        0 15px 30px -15px rgba(0, 0, 0, 0.8);
+}
+
+.createButton:active {
+    transform: scale(0.98);
+}

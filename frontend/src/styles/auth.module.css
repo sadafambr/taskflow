@@ -1,0 +1,98 @@
+.authContainer {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-lg);
+    position: relative;
+    background: var(--bg-main);
+    overflow: hidden;
+}
+
+/* layered ambient light */
+.authContainer::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(
+            900px circle at top center,
+            rgba(124, 58, 237, 0.25),
+            transparent 55%
+        ),
+        radial-gradient(
+            600px circle at bottom right,
+            rgba(124, 58, 237, 0.15),
+            transparent 60%
+        );
+    pointer-events: none;
+}
+
+/* floating glass card */
+.authCard {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    padding: 3rem 2.75rem;
+
+    background: rgba(10, 10, 15, 0.55);
+    backdrop-filter: blur(22px) saturate(140%);
+    -webkit-backdrop-filter: blur(22px) saturate(140%);
+
+    border-radius: var(--radius-lg);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+
+    box-shadow:
+        0 40px 80px -30px rgba(0, 0, 0, 0.85),
+        inset 0 1px 0 rgba(255, 255, 255, 0.04);
+
+    isolation: isolate;
+}
+
+/* glass edge highlight */
+.authCard::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.12),
+        rgba(255, 255, 255, 0.02),
+        rgba(255, 255, 255, 0.08)
+    );
+    opacity: 0.35;
+    pointer-events: none;
+}
+
+/* soft internal glow */
+.authCard::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(
+        500px circle at top left,
+        rgba(124, 58, 237, 0.18),
+        transparent 45%
+    );
+    pointer-events: none;
+}
+
+.authTitle {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.85rem;
+    font-weight: 700;
+    text-align: center;
+    letter-spacing: -0.03em;
+    margin-bottom: 0.5rem;
+    color: var(--text-primary);
+}
+
+.authSubtitle {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    text-align: center;
+    color: var(--text-secondary);
+    margin-bottom: 2.25rem;
+}

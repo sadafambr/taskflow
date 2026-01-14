@@ -1,0 +1,83 @@
+.hero {
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-xl) var(--spacing-md);
+    position: relative;
+    overflow: hidden;
+}
+
+/* soft ambient glow */
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(700px circle at top center,
+            rgba(124, 58, 237, 0.18),
+            transparent 55%);
+    pointer-events: none;
+}
+
+.heroTitle {
+    font-family: 'Atkinson Hyperlegible', sans-serif;
+    font-size: clamp(2.8rem, 6vw, 4.2rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+    text-align: center;
+    margin-bottom: 1.75rem;
+    color: var(--text-primary);
+}
+
+/* optional subtitle if you have one */
+.heroSubtitle {
+    max-width: 680px;
+    margin: 0 auto;
+    text-align: center;
+    font-size: 1.05rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+/* feature cards */
+
+.featureCard {
+    position: relative;
+    background: linear-gradient(180deg,
+            rgba(124, 58, 237, 0.06),
+            rgba(0, 0, 0, 0.55));
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.featureCard::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(500px circle at top left,
+            rgba(124, 58, 237, 0.15),
+            transparent 40%);
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    pointer-events: none;
+}
+
+.featureCard:hover {
+    transform: translateY(-8px);
+    border-color: var(--border-strong);
+    box-shadow:
+        0 20px 40px -20px var(--primary-glow),
+        0 10px 30px -15px rgba(0, 0, 0, 0.7);
+}
+
+.featureCard:hover::after {
+    opacity: 1;
+}

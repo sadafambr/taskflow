@@ -1,0 +1,48 @@
+.detailContainer {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: var(--spacing-xl) var(--spacing-md);
+}
+
+.detailCard {
+    position: relative;
+    background: linear-gradient(
+        180deg,
+        rgba(124, 58, 237, 0.05),
+        rgba(0, 0, 0, 0.6)
+    );
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: 3rem;
+}
+
+/* subtle inner glow */
+.detailCard::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(
+        600px circle at top left,
+        rgba(124, 58, 237, 0.12),
+        transparent 45%
+    );
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.fieldLabel {
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--primary-soft);
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    margin-bottom: 0.35rem;
+}
+
+.fieldValue {
+    font-size: 1.05rem;
+    color: var(--text-primary);
+    line-height: 1.65;
+    margin-bottom: 2rem;
+}
